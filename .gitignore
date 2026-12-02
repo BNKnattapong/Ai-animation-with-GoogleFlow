@@ -1,0 +1,9 @@
+*.mp4
+*.mov
+*.jpg
+*.png
+fonts/
+film/images/
+film/clips/
+film/overlays/
+__pycache__/
