@@ -53,7 +53,7 @@
 
 ## ไฟล์
 
-- `Chamadevi_v4.mp4`, `Chamadevi_v4_preview.mp4` — ใน Downloads และใน GitHub Release
+- `Chamadevi_v4.mp4`, `Chamadevi_v4_preview.mp4` — ใน Downloads
 - คลิปดิบจาก Flow 32 ไฟล์: `Downloads/flow_clips_raw/` · ตัวอย่าง 3 ช็อตแรก: `flow_s02/17/26.mp4`
 - โปรเจกต์ Flow: https://flow.google.com/project/c8687e4d-baee-4c81-adee-76e552ef4676
 - ยังค้าง: ใส่เสียงต้นฉบับคุณภาพเต็ม (AAC 192k จาก `Chamadevi_final.mp4`) แทนเสียงจาก preview (AAC 128k) เมื่อเสียบไดรฟ์ BNK 1 TB · ซับช็อต 29–30 เป็นเลขไทยแต่เสียงอ่านเป็นคำ
