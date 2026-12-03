@@ -19,10 +19,11 @@ shots = cfg['shots']; N = len(shots)
 S = [s['start_frame'] for s in shots]; END = cfg['end_frame']
 CLIPS = path(cfg, cfg.get('clips_dir', 'clips'))
 ov = path(cfg, cfg['overlays_dir'])
+NO_SUBS = os.environ.get('NO_SUBS') == '1' or cfg.get('subtitles') is False   # NO_SUBS=1: no subtitle burn-in
 SUB, CARD = {}, {}
 for s in shots:
     k = s['shot']
-    if os.path.exists(os.path.join(ov, f'sub{k:02d}.png')): SUB[k] = Image.open(os.path.join(ov, f'sub{k:02d}.png'))
+    if not NO_SUBS and os.path.exists(os.path.join(ov, f'sub{k:02d}.png')): SUB[k] = Image.open(os.path.join(ov, f'sub{k:02d}.png'))
     if s.get('card'): CARD[k] = Image.open(os.path.join(ov, f'card{k:02d}.png'))
 ET = cfg.get('end_title'); TITLE = Image.open(os.path.join(ov, 'title.png')) if ET else None
 

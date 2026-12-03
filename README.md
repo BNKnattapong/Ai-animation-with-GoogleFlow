@@ -34,6 +34,8 @@ python3 scripts/render_video.py film/shots.json 2042 4051 /tmp/c2.mp4 & wait
 scripts/finish.sh Chamadevi_final.mp4 Chamadevi_v4.mp4 /tmp/c1.mp4 /tmp/c2.mp4
 ```
 
+ไม่ใส่ซับ: `NO_SUBS=1 python3 scripts/render_video.py ...` (การ์ดและชื่อเรื่องยังอยู่)
+
 ช็อตที่ไม่มีคลิป หรือตั้ง `"clip": false` จะใช้ภาพนิ่ง + ซูมช้าอัตโนมัติ
 
 เครดิต: ภาพ Nano Banana 2.1 · วิดีโอ Veo 3.1 Lite · เสียง ElevenLabs · ฟอนต์ Kanit และ Sarabun โดย Cadson Demak (SIL OFL)
