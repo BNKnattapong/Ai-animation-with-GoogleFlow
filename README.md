@@ -7,7 +7,23 @@
 คลิปแนวตั้ง 2:15 ทั้ง 35 ช็อตขยับด้วย **Google Flow · Veo 3.1 Lite** (image-to-video) จากภาพ Nano Banana ชุดเดิม
 ใช้เสียงพากย์ + เพลงต้นฉบับ (ElevenLabs) และซับ/ป้ายเดิมทุกจุด · ไม่เห็นหน้าพระนางจามเทวีในทุกช็อต
 
-- สรุปงาน ขั้นตอน ค่าใช้จ่าย และรายช็อต: [`SUMMARY.md`](SUMMARY.md)
+- สรุปงาน ค่าใช้จ่าย จุดที่แก้ และรายช็อต: [`SUMMARY.md`](SUMMARY.md)
+- วิธีสร้างคลิปใน Google Flow ทีละหลายช็อต ดาวน์โหลด จับคู่ และตรวจคลิป: [`docs/FLOW_WORKFLOW.md`](docs/FLOW_WORKFLOW.md)
+
+## ผลงาน
+
+| ไฟล์ | รายละเอียด |
+|---|---|
+| `Chamadevi_v4.mp4` | 1080×1920 · 2:15 · มีซับ ป้าย ชื่อเรื่อง |
+| `Chamadevi_v4_nosub.mp4` | เหมือนกันแต่ไม่มีซับ (ป้ายชื่อสถานที่และชื่อเรื่องยังอยู่) |
+| `*_preview.mp4` | ตัวอย่าง 540×960 |
+
+## ขั้นตอนโดยย่อ
+
+1. **ภาพนิ่ง** — Nano Banana 2.1 ใน AI Studio (9:16, 2K) ตาม `film/prompts.md` + `prompts/style_system_instruction.md`
+2. **คลิป** — Google Flow · Veo 3.1 Lite · image-to-video 720p 8 วิ ตาม `film/motion_prompts.json` (10 เครดิต/ช็อต)
+3. **จับคู่ + ตรวจ** — `scripts/match_clips.py` แล้ว `scripts/qa_sheet.py`
+4. **เรนเดอร์** — `scripts/render_video.py` ตามเวลาใน `film/shots.json` + เสียงพากย์/เพลงต้นฉบับผ่าน `scripts/finish.sh`
 - ไฟล์วิดีโอ (`Chamadevi_v4.mp4` 238 MB) ไม่เก็บใน git เพราะเกินขนาดที่ GitHub รับ · เก็บไว้ในเครื่อง (Downloads)
 
 ## โครงสร้าง
@@ -19,6 +35,9 @@
 | `film/prompts.md` | พรอมต์ภาพนิ่ง Nano Banana ทั้ง 35 ช็อต |
 | `prompts/style_system_instruction.md` | system instruction สไตล์กระดาษตัดแปะล้านนา |
 | `scripts/render_video.py` | เรนเดอร์จากคลิป: ครอปขอบ → 1080×1920 → 30 fps → การ์ด/ซับ/ชื่อเรื่อง → dissolve |
+| `scripts/match_clips.py` | เปลี่ยนชื่อคลิปจาก Flow เป็น `sNN.mp4` โดยเทียบเฟรมแรกกับภาพต้นฉบับ |
+| `scripts/qa_sheet.py` | contact sheet 4 เฟรมต่อช็อต เฉพาะช่วงที่หนังใช้จริง |
+| `docs/FLOW_WORKFLOW.md` | วิธีทำงานใน Flow ทีละขั้น + ข้อควรระวัง |
 | `scripts/render.py` | เรนเดอร์จากภาพนิ่ง (Ken Burns) แบบ v3 |
 | `scripts/make_overlays.py` | สร้าง PNG ซับ การ์ด ชื่อเรื่อง |
 | `scripts/finish.sh` | รวมชิ้นที่เรนเดอร์ + ใส่เสียงต้นฉบับ |
